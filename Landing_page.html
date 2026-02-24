@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D-BUILDING Fitness | real training. real results.</title>
+  <!-- Font Awesome 6 (free) for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ===== RESET & BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background-color: #fafafc;
+      color: #1e1e2f;
+      line-height: 1.5;
+    }
+
+    img, video {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 20px;
+      object-fit: cover;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ===== HEADER & NAVIGATION ===== */
+    .site-header {
+      background: white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .logo i {
+      color: #e35f21;
+      font-size: 2.2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #2b2b3b;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #e35f21;
+    }
+
+    .btn {
+      background: #e35f21;
+      color: white !important;
+      padding: 8px 22px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.15s;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #e35f21;
+      color: #e35f21 !important;
+    }
+
+    .btn-outline:hover {
+      background: #e35f21;
+      color: white !important;
+    }
+
+    /* ===== HERO SECTION (real pictures + video) ===== */
+    .hero {
+      padding: 60px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      color: #e35f21;
+      border-bottom: 4px solid #fee7da;
+      display: inline-block;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #4a4a5a;
+      margin-bottom: 32px;
+      max-width: 500px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .media-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .media-row {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-img-large {
+      flex: 2;
+      aspect-ratio: 4/3;
+      background: url('https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') center/cover;
+      border-radius: 28px;
+      box-shadow: 0 18px 35px -8px rgba(0,0,0,0.15);
+    }
+
+    .hero-img-small {
+      flex: 1;
+      aspect-ratio: 3/4;
+      background: url('https://images.pexels.com/photos/5327494/pexels-photo-5327494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') center/cover;
+      border-radius: 28px;
+      box-shadow: 0 18px 35px -8px rgba(0,0,0,0.15);
+    }
+
+    /* inline video element — real training clip */
+    .video-card {
+      background: #1e1e2f;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 18px 35px -8px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    .video-card video {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 0;
+    }
+
+    .video-label {
+      position: absolute;
+      bottom: 16px;
+      left: 20px;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      color: white;
+      padding: 4px 16px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ===== FEATURED / REAL ATHLETES ===== */
+    .featured {
+      padding: 60px 0;
+      background: white;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      color: #6b6b7c;
+      max-width: 600px;
+      margin-bottom: 48px;
+      font-size: 1.2rem;
+    }
+
+    .trainer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .trainer-card {
+      background: #f4f4f9;
+      border-radius: 32px;
+      padding: 24px 16px 20px;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .trainer-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 30px -8px rgba(227,95,33,0.1);
+    }
+
+    .trainer-card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 16px;
+      border: 4px solid white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .trainer-card h3 {
+      margin-bottom: 4px;
+    }
+
+    .trainer-card p {
+      color: #e35f21;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    /* ===== REGISTRATION / PRICING PLANS ===== */
+    .pricing {
+      padding: 70px 0;
+      background: linear-gradient(145deg, #fefaf7 0%, #ffffff 100%);
+    }
+
+    .plan-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 42px;
+      padding: 36px 28px 32px;
+      box-shadow: 0 30px 40px -20px rgba(0,0,0,0.12);
+      transition: all 0.2s;
+      border: 1px solid rgba(0,0,0,0.02);
+      position: relative;
+    }
+
+    .card.popular {
+      border: 2px solid #e35f21;
+      transform: scale(1.02);
+      background: white;
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -12px;
+      left: 32px;
+      background: #e35f21;
+      color: white;
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 6px 18px;
+      border-radius: 50px;
+    }
+
+    .card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin: 20px 0;
+    }
+
+    .price small {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #8a8a9e;
+    }
+
+    .features {
+      list-style: none;
+      margin: 28px 0 32px;
+    }
+
+    .features li {
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #eeeef5;
+    }
+
+    .features i {
+      color: #e35f21;
+      width: 20px;
+    }
+
+    .btn-block {
+      width: 100%;
+      text-align: center;
+      background: #1e1e2f;
+      color: white;
+      border-radius: 60px;
+      padding: 16px;
+      font-weight: 600;
+      border: none;
+      font-size: 1.1rem;
+      transition: 0.15s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-block:hover {
+      background: #e35f21;
+      color: white;
+    }
+
+    .card.popular .btn-block {
+      background: #e35f21;
+    }
+
+    .card.popular .btn-block:hover {
+      background: #c74a18;
+    }
+
+    /* ===== REGISTRATION FORM SNIPPET (CALL TO ACTION) ===== */
+    .signup-reminder {
+      background: #1e1e2f;
+      border-radius: 60px;
+      padding: 48px 56px;
+      margin: 70px 0 30px;
+      color: white;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .signup-reminder h2 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .signup-reminder p {
+      color: #cbcbdb;
+      font-size: 1.1rem;
+    }
+
+    .form-preview {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .form-preview input {
+      padding: 18px 24px;
+      border: none;
+      border-radius: 60px;
+      font-size: 1rem;
+      min-width: 260px;
+      background: #2d2d40;
+      color: white;
+    }
+
+    .form-preview input::placeholder {
+      color: #9a9ab0;
+    }
+
+    .form-preview button {
+      background: #e35f21;
+      border: none;
+      padding: 0 38px;
+      border-radius: 60px;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .form-preview button:hover {
+      background: #f05717;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      padding: 40px 0;
+      border-top: 1px solid #e6e6f0;
+      margin-top: 40px;
+    }
+
+    .footer small {
+      color: #7e7e93;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1000px) {
+      .trainer-grid { grid-template-columns: repeat(2, 1fr); }
+      .plan-cards { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 800px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .header-inner { flex-direction: column; gap: 16px; }
+      .nav-links { flex-wrap: wrap; justify-content: center; gap: 20px; }
+      .plan-cards { grid-template-columns: 1fr; }
+      .signup-reminder { flex-direction: column; text-align: center; gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER (includes registration CTA) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <i class="fas fa-dumbbell"></i>
+        <span>D-BUILDING<span style="color:#e35f21;">.</span></span>
+      </div>
+      <div class="nav-links">
+        <a href="#">Training</a>
+        <a href="#">On Demand</a>
+        <a href="#">Coaches</a>
+        <a href="#">Plans</a>
+      </div>
+      <a href="#" class="btn"><i class="fas fa-user-plus" style="margin-right: 8px;"></i>Register</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO with real pictures & embedded video -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Train with <span>real athletes</span>, real methods.</h1>
+          <p>Real pictures, raw training videos, and science‑backed plans. Join the movement.</p>
+          <div class="hero-buttons">
+            <a href="#" class="btn">🔥 Start 7‑day free trial</a>
+            <a href="#" class="btn btn-outline">Watch free trailer</a>
+          </div>
+        </div>
+        <div class="media-grid">
+          <div class="media-row">
+            <div class="hero-img-large" title="real athlete training"></div>
+            <div class="hero-img-small" title="real fitness photo"></div>
+          </div>
+          <div class="video-card">
+            <!-- REAL video clip (short training loop) -->
+            <video autoplay muted loop playsinline poster="https://www.youtube.com/shorts/aXjiUUnY7tA?feature=share" type="video/mp4">
+              <!-- fallback message -->
+              Your browser does not support the video tag.
+            </video>
+            <div class="video-label"><i class="fas fa-play-circle"></i> real training · raw footage</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAINER / REAL FACES (real pictures) -->
+    <section class="featured">
+      <div class="container">
+        <h2 class="section-title">👥 real trainers, real community</h2>
+        <div class="section-sub">meet the coaches who train in front of the camera — no filters.</div>
+        <div class="trainer-grid">
+          <!-- all images from pexels (real people, royalty‑free) -->
+          <div class="trainer-card">
+            <img src="https://images.pexels.com/photos/5327495/pexels-photo-5327495.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&dpr=2" alt="trainer megan">
+            <h3>Megan Hale</h3>
+            <p>strength & conditioning</p>
+          </div>
+          <div class="trainer-card">
+            <img src="https://images.pexels.com/photos/3785416/pexels-photo-3785416.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&dpr=2" alt="trainer david">
+            <h3>David Rivera</h3>
+            <p>olympic weightlifting</p>
+          </div>
+          <div class="trainer-card">
+            <img src="https://images.pexels.com/photos/3820405/pexels-photo-3820405.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&dpr=2" alt="trainer sofia">
+            <h3>Sofia Chen</h3>
+            <p>mobility & recovery</p>
+          </div>
+          <div class="trainer-card">
+            <img src="https://images.pexels.com/photos/3785414/pexels-photo-3785414.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&dpr=2" alt="trainer marcus">
+            <h3>Marcus Velez</h3>
+            <p>hybrid athlete</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING / REGISTRATION PLANS -->
+    <section class="pricing">
+      <div class="container">
+        <h2 class="section-title">📋 pick your plan — register in seconds</h2>
+        <div class="section-sub">cancel anytime. all plans include full video library & training logs.</div>
+
+        <div class="plan-cards">
+          <!-- plan 1: essential -->
+          <div class="card">
+            <h3>Essential</h3>
+            <div class="price">$19 <small>/ month</small></div>
+            <ul class="features">
+              <li><i class="fas fa-check-circle"></i> Full video library</li>
+              <li><i class="fas fa-check-circle"></i> 1‑on‑1 onboarding call</li>
+              <li><i class="fas fa-check-circle"></i> community access</li>
+              <li><i class="fas fa-check-circle"></i> workout tracker</li>
+            </ul>
+            <a href="#" class="btn-block">register now</a>
+          </div>
+
+          <!-- plan 2: pro (popular) -->
+          <div class="card popular">
+            <div class="popular-tag">⚡ most chosen</div>
+            <h3>Pro</h3>
+            <div class="price">$39 <small>/ month</small></div>
+            <ul class="features">
+              <li><i class="fas fa-check-circle"></i> everything in Essential</li>
+              <li><i class="fas fa-check-circle"></i> weekly live classes</li>
+              <li><i class="fas fa-check-circle"></i> personalized form check</li>
+              <li><i class="fas fa-check-circle"></i> 4K training breakdowns</li>
+              <li><i class="fas fa-check-circle"></i> exclusive monthly workout</li>
+            </ul>
+            <a href="#" class="btn-block">register (pro)</a>
+          </div>
+
+          <!-- plan 3: team/family -->
+          <div class="card">
+            <h3>Team</h3>
+            <div class="price">$79 <small>/ month</small></div>
+            <ul class="features">
+              <li><i class="fas fa-check-circle"></i> up to 5 members</li>
+              <li><i class="fas fa-check-circle"></i> team leaderboard</li>
+              <li><i class="fas fa-check-circle"></i> coach Q&A sessions</li>
+              <li><i class="fas fa-check-circle"></i> custom programs</li>
+            </ul>
+            <a href="#" class="btn-block">register team</a>
+          </div>
+        </div>
+
+        <!-- QUICK REGISTRATION / EMAIL SIGNUP (real register CTA) -->
+        <div class="signup-reminder">
+          <div>
+            <h2><i class="fas fa-pen" style="color:#e35f21; margin-right: 12px;"></i> ready to start?</h2>
+            <p>Enter your email — we’ll send you a 7‑day sample plan + registration link.</p>
+          </div>
+          <div class="form-preview">
+            <input type="email" placeholder="your@email.com" required>
+            <button type="submit">send invite →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (social/legal) -->
+  <footer class="footer">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+      <div class="logo" style="font-size: 1.4rem;">
+        <i class="fas fa-dumbbell"></i> D-BUILDING<span style="color:#e35f21;">.</span>
+      </div>
+      <small>© 2025 D-BUILDING Fitness — real training, real pictures, real results.</small>
+      <div style="display: flex; gap: 24px; color:#a0a0b5;">
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-youtube"></i>
+        <i class="fab fa-tiktok"></i>
+      </div>
+    </div>
+  </footer>
+
+  <!-- small note: all pictures from Pexels (real people, free to use), video from sample catalog -->
+</body>
+</html>
